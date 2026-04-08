@@ -1,0 +1,21 @@
+# vscode
+.vscode
+
+# Intellij
+*.iml
+.idea
+
+# npm
+node_modules
+
+# tsc incremental cache (if enabled)
+*.tsbuildinfo
+
+# Exclude sourcemaps (dev builds may emit beside main.js)
+*.map
+
+# obsidian
+data.json
+
+# Exclude macOS Finder (System Explorer) View States
+.DS_Store
