@@ -1,0 +1,425 @@
+/* Only headings flush left; normal `setting-item` rows keep Obsidian’s default horizontal inset. */
+.latex-macros-settings-root .setting-item.setting-item-heading {
+	padding-left: 0;
+	padding-inline-start: 0;
+	margin-inline-start: 0;
+}
+
+.latex-macros-settings-root .setting-item.setting-item-heading .setting-item-info {
+	padding-inline-start: 0;
+	margin-inline-start: 0;
+}
+
+.latex-macros-settings-root > p.setting-item-description {
+	padding-left: 0;
+	padding-inline-start: 0;
+	margin-left: 0;
+}
+
+/* Page title row (Obsidian Setting + setHeading; styled like a large heading). */
+.latex-macros-settings-root > .setting-item.latex-macros-plugin-title.setting-item-heading {
+	margin: 0 0 0.65em;
+	border: none;
+}
+
+.latex-macros-settings-root > .setting-item.latex-macros-plugin-title .setting-item-name {
+	font-size: var(--font-ui-largest, var(--font-ui-large));
+	font-weight: 600;
+	color: var(--text-normal);
+	line-height: var(--line-height-normal);
+}
+
+.latex-macros-export-section {
+	margin-bottom: 1.25em;
+}
+
+/* Section titles (Obsidian `Setting` + `setHeading`); no border/hr between blocks. */
+.latex-macros-section .setting-item.setting-item-heading {
+	margin-top: 16px;
+	margin-bottom: 8px;
+}
+
+.latex-macros-macros-heading .setting-item-control {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	justify-content: flex-end;
+	align-items: center;
+}
+
+.latex-macros-export-path-input {
+	width: 100%;
+	box-sizing: border-box;
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-small);
+}
+
+.latex-macros-export-paths-disclosure {
+	margin-top: 0.85em;
+}
+
+.latex-macros-field-stack {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-2);
+	margin-top: 0.75em;
+}
+
+.latex-macros-field-stack:first-child {
+	margin-top: 0;
+}
+
+.latex-macros-field-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--size-4-2);
+}
+
+.latex-macros-field-head .setting-item-name {
+	margin: 0;
+	padding: 0;
+}
+
+.latex-macros-macro-actions {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	flex-shrink: 0;
+}
+
+.latex-macros-macro-actions .clickable-icon:disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
+}
+
+.latex-macros-field-control {
+	width: 100%;
+	min-width: 0;
+}
+
+.latex-macros-cmd-input,
+.latex-macros-def-input,
+.latex-macros-preview-tex-input {
+	width: 100%;
+	box-sizing: border-box;
+	font-family: var(--font-monospace);
+}
+
+.latex-macros-def-hint {
+	margin: 0;
+}
+
+.latex-macros-disclosure {
+	margin-top: 0.75em;
+	padding-top: 0.25em;
+}
+
+/*
+ * Plain text-style fold: strip theme button chrome (shadows, gradients, raised panels).
+ */
+.latex-macros-disclosure .latex-macros-disclosure-trigger {
+	-webkit-appearance: none;
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+	max-width: 100%;
+	padding: 0;
+	margin: 0 0 0.15em;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	background-color: transparent;
+	background-image: none;
+	box-shadow: none;
+	text-shadow: none;
+	filter: none;
+	transform: none;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	font-weight: 500;
+	font-family: inherit;
+	line-height: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.latex-macros-disclosure .latex-macros-disclosure-trigger:hover,
+.latex-macros-disclosure .latex-macros-disclosure-trigger:active,
+.latex-macros-disclosure .latex-macros-disclosure-trigger:focus {
+	background: transparent;
+	background-color: transparent;
+	background-image: none;
+	box-shadow: none;
+	border: 0;
+	filter: none;
+	transform: none;
+	color: var(--text-normal);
+}
+
+.latex-macros-disclosure .latex-macros-disclosure-trigger:focus {
+	outline: none;
+}
+
+.latex-macros-disclosure .latex-macros-disclosure-trigger:focus-visible {
+	outline: 1px solid var(--interactive-accent);
+	outline-offset: 2px;
+	border-radius: var(--radius-s);
+	box-shadow: none;
+}
+
+.latex-macros-disclosure-chevron {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	color: var(--text-faint);
+}
+
+.latex-macros-disclosure-trigger:hover .latex-macros-disclosure-chevron {
+	color: var(--text-muted);
+}
+
+.latex-macros-disclosure-label {
+	flex: 0 1 auto;
+}
+
+.latex-macros-disclosure-body {
+	display: none;
+	padding-top: 0.25em;
+}
+
+.latex-macros-disclosure-body > .latex-macros-field-stack:first-child {
+	margin-top: 0;
+}
+
+.latex-macros-disclosure.is-open .latex-macros-disclosure-body {
+	display: block;
+}
+
+.latex-macros-usage-input {
+	width: 100%;
+	min-height: 4em;
+	resize: vertical;
+	display: block;
+	box-sizing: border-box;
+}
+
+.latex-macros-list {
+	margin-top: 0.75em;
+}
+
+/* One card per macro command (outer chrome only; avoid extra inner boxes elsewhere). */
+.latex-macros-row {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	padding: 0.5em 0.75em 0.75em;
+	margin-bottom: 1em;
+	background: var(--background-secondary);
+}
+
+/* Compact “tofu” macro card: summary = command + preview; details = full editor. */
+.latex-macros-row.latex-macros-macro-card {
+	padding: 0;
+}
+
+.latex-macros-macro-card-summary {
+	display: flex;
+	align-items: stretch;
+	gap: 0.65em;
+	padding: 0.5em 0.65em;
+	min-height: 2.6rem;
+	box-sizing: border-box;
+}
+
+.latex-macros-macro-card-trigger {
+	display: flex;
+	align-items: center;
+	gap: 0.45em;
+	flex: 1;
+	min-width: 0;
+	cursor: pointer;
+	color: var(--text-muted);
+	border-radius: var(--radius-s);
+	padding: 0.12em 0.2em;
+	margin: -0.12em -0.2em;
+	text-align: left;
+	background: transparent;
+	border: 0;
+	font: inherit;
+}
+
+/* Command name | preview in one inset panel with a faint vertical rule. */
+.latex-macros-macro-card-summary-view {
+	display: flex;
+	align-items: baseline;
+	flex: 1;
+	min-width: 0;
+	gap: 0.55em;
+	padding: 0.28em 0.55em;
+	box-sizing: border-box;
+	background: transparent;
+}
+
+.latex-macros-macro-card-summary-label-col {
+	display: flex;
+	align-items: baseline;
+	justify-content: flex-start;
+	flex: 0 1 auto;
+	max-width: min(38%, 11rem);
+	min-width: 0;
+}
+
+.latex-macros-macro-card-summary-rule {
+	width: 1px;
+	height: 1em;
+	flex-shrink: 0;
+	align-self: center;
+	background: var(--background-modifier-border);
+	opacity: 0.55;
+	border-radius: 1px;
+}
+
+.latex-macros-macro-card-trigger:hover {
+	color: var(--text-normal);
+}
+
+.latex-macros-macro-card-trigger:focus {
+	outline: none;
+}
+
+.latex-macros-macro-card-trigger:focus-visible {
+	outline: 1px solid var(--interactive-accent);
+	outline-offset: 2px;
+}
+
+.latex-macros-macro-card-chevron {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	color: var(--text-faint);
+}
+
+.latex-macros-macro-card-trigger:hover .latex-macros-macro-card-chevron {
+	color: var(--text-muted);
+}
+
+.latex-macros-macro-cmd-label {
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-small);
+	font-weight: 500;
+	color: var(--text-normal);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Shared line box + flex cross-axis center so label and preview line up. */
+.latex-macros-macro-card-summary-view .latex-macros-macro-cmd-label {
+	font-size: var(--font-ui-small);
+	line-height: var(--line-height-normal);
+}
+
+.latex-macros-macro-card-summary-view .latex-macros-macro-card-summary-preview {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	overflow-x: auto;
+	/* MathJax line box is taller than UI text; nudge whole column up to match cmd label. */
+	transform: translateY(-0.1em);
+}
+
+.latex-macros-macro-card-summary-view .latex-macros-macro-card-summary-preview > .latex-macros-preview-md {
+	margin: 0;
+	padding: 0;
+	line-height: 1;
+	display: block;
+}
+
+.latex-macros-macro-card-summary-view .latex-macros-preview-md,
+.latex-macros-macro-card-summary-view .latex-macros-preview-placeholder {
+	font-size: var(--font-text-size);
+	line-height: 1.2;
+}
+
+
+.latex-macros-macro-card-summary .latex-macros-macro-card-actions {
+	flex-shrink: 0;
+	align-self: center;
+}
+
+.latex-macros-macro-card-details {
+	display: none;
+	padding: 0 0.65em 0.65em;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.latex-macros-macro-card.is-open .latex-macros-macro-card-details {
+	display: block;
+}
+
+.latex-macros-macro-card-details > .latex-macros-field-stack:first-child {
+	margin-top: 0.65em;
+}
+
+.latex-macros-macro-card-output {
+	min-height: 2.5rem;
+}
+
+.latex-macros-preview-label {
+	font-size: var(--font-ui-small);
+	font-weight: 600;
+	color: var(--text-muted);
+	margin: 0.65em 0 0.35em;
+}
+
+.latex-macros-preview {
+	min-height: 2.5rem;
+	padding: 0.35em 0;
+	overflow-x: auto;
+	color: var(--text-normal);
+	line-height: normal;
+}
+
+/* Preview is rendered with MarkdownRenderer (same math pipeline as reading view) */
+.latex-macros-preview-md {
+	color: var(--text-normal);
+	font-size: var(--font-text-size);
+	line-height: var(--line-height-normal);
+}
+
+.latex-macros-preview-md p {
+	margin: 0;
+}
+
+/* Fallback if any mjx is direct child (theme variables only; avoid !important) */
+.latex-macros-preview mjx-container,
+.latex-macros-preview-md mjx-container {
+	display: inline-block;
+	color: var(--text-normal);
+	vertical-align: middle;
+}
+
+/* Card summary: override [middle] so preview math lines up with monospace cmd label. */
+.latex-macros-macro-card-summary-view .latex-macros-macro-card-summary-preview mjx-container {
+	vertical-align: -0.12em;
+}
+
+.latex-macros-preview-md mjx-container svg {
+	fill: currentColor;
+	stroke: currentColor;
+}
+
+.latex-macros-preview-placeholder {
+	color: var(--text-muted);
+	font-style: italic;
+}
+
+.latex-macros-preview-error,
+.latex-macros-preview-error-msg {
+	color: var(--text-error);
+	font-size: var(--font-ui-small);
+}
