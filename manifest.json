@@ -1,0 +1,9 @@
+{
+	"id": "latex-macros-preamble",
+	"name": "LaTeX macro preamble",
+	"version": "1.2.0",
+	"minAppVersion": "0.15.0",
+	"description": "Define global \\newcommand-style macros for MathJax via Settings.",
+	"author": "My-Plugins",
+	"isDesktopOnly": false
+}
