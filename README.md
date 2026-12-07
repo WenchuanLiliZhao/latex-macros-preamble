@@ -1,39 +1,44 @@
 # LaTeX macro preamble
 
-Obsidian plugin: define **global LaTeX macros** for **MathJax** (inline `$…$` and display `$$…$$` math in notes). Macros are stored in settings and applied when MathJax loads, similar to a small preamble with `\newcommand`.
+The plugin id is `latex-macros-preamble`. It defines global macros for MathJax, the engine Obsidian uses for inline `$...$` and display `$$...$$` math. A macro is a command name, written without a leading backslash, and a definition. The number of arguments is the highest `#1`, `#2`, … placeholder in the definition. The plugin emits `\newcommand{\name}[n]{...}` and registers that preamble when MathJax loads.
 
-**Plugin id:** `latex-macros-preamble` (folder name under `.obsidian/plugins/` must match).
+Settings holds the list. Each row has a command name, a definition, a usage note, and a preview. The preview is rendered with Obsidian's `renderMath` and `finishRenderMath`, so it matches a note. The usage note and the preview are kept for the settings tab, and are omitted from the preamble sent to MathJax. Where the stored data is still an older `preamble` string, lines that are `\newcommand` or `\renewcommand` are read into the list on load.
 
-## What it does
+The settings tab can write the macros, including the usage notes, into the vault as a Cursor command, a Cursor rule, a Cursor skill, and a Claude skill. Each export overwrites its target. The paths are vault-relative, use forward slashes, and may not contain `..`.
 
-- Adds a **Settings → LaTeX macros** tab: list of macros, each with a **command name** (no leading `\`) and a **definition**.
-- Arity is inferred from placeholders `#1`, `#2`, … in the definition; the plugin emits `\newcommand{\name}[n]{…}` for MathJax.
-- **Live preview** in settings uses Obsidian’s `renderMath` / `finishRenderMath` so previews match note rendering.
-- **Legacy data:** if your vault had an older `preamble` string in plugin data, lines that look like `\newcommand` / `\renewcommand` are parsed into the macro list on load.
+The macros are global to the vault, and only what MathJax accepts is applied.
 
-## Using macros in notes
+`LatexMacrosPlugin` implements `LatexMacrosPluginApi` in `src/plugin-api.ts`: `settings`, `saveSettings()`, `applyPreamble()`, and `previewMacroInElement()`.
 
-After saving settings, use your commands inside normal math:
+## This library
 
-```markdown
-$\Class{x : \phi(x)}$
+This directory is a clone of <https://github.com/WenchuanLiliZhao/latex-macros-preamble>. Obsidian loads the built files from `../../mk-obsidian/.obsidian/plugins/latex-macros-preamble/`.
+
+The install copies three files: `main.js`, `manifest.json`, and `styles.css`. The file `data.json` in the vault folder is separate from the plugin. It holds the macros of `notation.macros` in `../../phereclus-ws/settings.json`. An install or an update leaves it in place. Copying `data.json`, or replacing it with the sample macros in `DEFAULT_SETTINGS`, would discard that list.
+
+`../../mk-obsidian/.obsidian/community-plugins.json` lists `latex-macros-preamble`. Without that entry the copied files do not load. The same install is stated in `../AGENTS.md`. Before changing the source, read `AGENTS.md` in this directory.
+
+## Build
+
+In this directory:
+
+```bash
+npm install
+npm run build
 ```
 
-If math does not pick up changes, **reload Obsidian** (or restart the app) so MathJax is re-initialized with the new preamble.
+`npm run dev` rebuilds `main.js` as the source changes. `npm run lint` runs eslint.
 
-## Limitations
+## Install
 
-- Only what **MathJax** supports applies; this is not a full LaTeX engine or PDF export preamble.
-- Macros are **global** to the vault for this plugin’s registered MathJax usage, not per-note files.
+From this directory, after the build:
 
-## Installing from source
+```bash
+mkdir -p ../../mk-obsidian/.obsidian/plugins/latex-macros-preamble
+cp main.js manifest.json styles.css \
+  ../../mk-obsidian/.obsidian/plugins/latex-macros-preamble/
+```
 
-If you are not using Community Plugins: in this directory run `npm install` and `npm run build`, then copy **`main.js`**, **`styles.css`**, and **`manifest.json`** into `.obsidian/plugins/latex-macros-preamble/`. For day-to-day development, `npm run dev` watches and rebuilds `main.js`.
+Reload Obsidian after the copy, so MathJax reads the new `main.js`.
 
-## API (other plugins)
-
-`LatexMacrosPlugin` implements `LatexMacrosPluginApi` (`src/plugin-api.ts`): `settings`, `saveSettings()`, `applyPreamble()`, and `previewMacroInElement()` for embedding previews.
-
-## Further reading
-
-- [Obsidian plugin API](https://docs.obsidian.md)
+To take an upstream revision, run `git pull` in this directory, then `npm install` and `npm run build`, and run the copy again.
